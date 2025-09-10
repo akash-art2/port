@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>E. Aakash | Battle Warrior Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+<style>
+    /* Reset & Fonts */
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Orbitron', sans-serif; }
+    body { background: #0a0a0a; color: #fff; overflow-x: hidden; }
+
+    /* Header Animations */
+    @keyframes glow { 0%,100% { text-shadow: 0 0 10px #0c0c0c, 0 0 20px #ff0000; } 50% { text-shadow: 0 0 20px #ff4500, 0 0 30px #ff4500; } }
+
+    header { height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; position: relative; overflow: hidden; }
+    header h1 { font-size: 4rem; color: #ff0000; animation: glow 2s infinite; z-index: 2; position: relative; }
+    header p { font-size: 1.5rem; margin-top: 1rem; color: #fff200; z-index:2; position: relative; }
+    .btn { margin-top: 2rem; padding: 1rem 2rem; border: 2px solid #ff0000; color: #ff0000; text-decoration: none; font-weight: bold; border-radius: 5px; transition: all 0.3s ease; z-index:2; position: relative; }
+    .btn:hover { background: #ff0000; color: #0a0a0a; box-shadow: 0 0 20px #ff0000, 0 0 40px #ff4500; }
+
+    /* Sections */
+    section { padding: 5rem 2rem; position: relative; z-index:1; }
+    section h2 { font-size: 3rem; color: #ff0000; text-align: center; margin-bottom: 2rem; animation: glow 2s infinite; }
+    section p, section li { font-size: 1.2rem; line-height: 1.8; }
+
+    /* Skills */
+    .skills { display: flex; justify-content: space-around; flex-wrap: wrap; }
+    .skill { margin: 1rem; width: 200px; text-align: center; }
+    .skill-bar { background: #222; border-radius: 20px; overflow: hidden; height: 20px; margin-top: 0.5rem; }
+    .skill-fill { height: 100%; width: 0; background: linear-gradient(90deg, #ff0000, #ff4500); animation: fill 2s forwards; }
+    @keyframes fill { 0% { width: 0; } 100% { width: var(--width); } }
+
+    /* Contact */
+    .contact-info { text-align: center; margin-top: 2rem; }
+    .contact-info a { color: #ff0000; text-decoration: none; transition: all 0.3s ease; }
+    .contact-info a:hover { color: #ff4500; }
+
+    /* Battle animations */
+    canvas { position: fixed; top:0; left:0; width:100%; height:100%; pointer-events:none; z-index:0; }
+</style>
+</head>
+<body>
+
+<canvas id="battleCanvas"></canvas>
+
+<header>
+    <h1>E. Aakash</h1>
+    <p>Esports Gamer | Battle Warrior</p>
+    <a href="#contact" class="btn">Contact Me</a>
+</header>
+
+<section id="about">
+    <h2>About Me</h2>
+    <p>I am an esports gamer to reduce my anger and anxiety.</p>
+    <p>Education: BCA, Agurchand Manmull Jain College, 2027</p>
+</section>
+
+<section id="skills">
+    <h2>Skills</h2>
+    <div class="skills">
+        <div class="skill">
+            <p>HTML</p>
+            <div class="skill-bar"><div class="skill-fill" style="--width:90%;"></div></div>
+        </div>
+        <div class="skill">
+            <p>CSS</p>
+            <div class="skill-bar"><div class="skill-fill" style="--width:85%;"></div></div>
+        </div>
+        <div class="skill">
+            <p>JavaScript</p>
+            <div class="skill-bar"><div class="skill-fill" style="--width:80%;"></div></div>
+        </div>
+        <div class="skill">
+            <p>Python</p>
+            <div class="skill-bar"><div class="skill-fill" style="--width:75%;"></div></div>
+        </div>
+    </div>
+</section>
+
+<section id="portfolio">
+    <h2>Projects</h2>
+    <p style="text-align:center;">Projects coming soon... Prepare for battle!</p>
+</section>
+
+<section id="contact">
+    <h2>Contact Me</h2>
+    <div class="contact-info">
+        <p>Email: <a href="mailto:aakashvlogs690@gmail.com">aakashvlogs690@gmail.com</a></p>
+        <p>Phone: <a href="tel:9566409490">9566409490</a></p>
+    </div>
+</section>
+
+<script>
+/* Skill bar animation on scroll */
+const skills = document.querySelectorAll('.skill-fill');
+window.addEventListener('scroll', () => {
+    skills.forEach(skill => {
+        const top = skill.getBoundingClientRect().top;
+        if(top < window.innerHeight) {
+            skill.style.width = skill.style.getPropertyValue('--width');
+        }
+    });
+});
+
+/* Battle canvas effects */
+const canvas = document.getElementById('battleCanvas');
+const ctx = canvas.getContext('2d');
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let particles = [];
+
+function random(min, max) { return Math.random() * (max - min) + min; }
+
+function createParticle() {
+    particles.push({
+        x: random(0, canvas.width),
+        y: random(0, canvas.height),
+        vx: random(-2,2),
+        vy: random(-2,2),
+        size: random(2,5),
+        color: hsl(${random(0, 360)}, 100%, 50%),
+        life: random(50,150)
+    });
+}
+
+function animate() {
+    ctx.fillStyle = 'rgba(10,10,10,0.2)';
+    ctx.fillRect(0,0,canvas.width,canvas.height);
+
+    if(particles.length < 150) createParticle();
+
+    particles.forEach((p, index) => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.life--;
+        ctx.beginPath();
+        ctx.arc(p.x,p.y,p.size,0,Math.PI*2);
+        ctx.fillStyle = p.color;
+        ctx.fill();
+        if(p.life <=0) particles.splice(index,1);
+    });
+
+    requestAnimationFrame(animate);
+}
+
+animate();
+
+/* Resize canvas */
+window.addEventListener('resize', () => {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+});
+</script>
+
+</body>
+</html>
